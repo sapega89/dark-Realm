@@ -1,0 +1,304 @@
+.shop-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s;
+}
+
+.shop-panel {
+  width: 90%;
+  max-width: 1000px;
+  height: 80vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 3px solid #ffaa00;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 50px rgba(255, 170, 0, 0.5);
+}
+
+.shop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 30px;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 2px solid #ffaa00;
+}
+
+.shop-header h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #ffaa00;
+}
+
+.player-gold {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffaa00;
+}
+
+.shop-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 15px 30px;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 2px solid #333;
+}
+
+.shop-tabs .tab {
+  padding: 10px 24px;
+  background: #2a2a3e;
+  border: 2px solid #444;
+  border-radius: 8px;
+  color: #aaa;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.shop-tabs .tab:hover {
+  border-color: #ffaa00;
+  color: #ffaa00;
+}
+
+.shop-tabs .tab.active {
+  background: linear-gradient(135deg, #ffaa00 0%, #ff8800 100%);
+  border-color: #ffaa00;
+  color: #000;
+}
+
+.shop-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.shop-content::-webkit-scrollbar {
+  width: 12px;
+}
+
+.shop-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+}
+
+.shop-content::-webkit-scrollbar-thumb {
+  background: #ffaa00;
+  border-radius: 6px;
+}
+
+.shop-content::-webkit-scrollbar-thumb:hover {
+  background: #ffbb22;
+}
+
+/* Buy Tab */
+.buy-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+}
+
+.category-filter {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.category-btn {
+  padding: 8px 16px;
+  background: #2a2a3e;
+  border: 2px solid #444;
+  border-radius: 6px;
+  color: #aaa;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.category-btn:hover {
+  border-color: #ffaa00;
+  color: #ffaa00;
+}
+
+.category-btn.active {
+  background: #ffaa00;
+  border-color: #ffaa00;
+  color: #000;
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  flex: 1;
+  align-content: start;
+}
+
+.shop-item-card {
+  background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+  border: 2px solid #444;
+  border-radius: 12px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shop-item-card:hover {
+  border-color: #ffaa00;
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(255, 170, 0, 0.3);
+}
+
+.shop-item-card.selected {
+  border-color: #44ff44;
+  box-shadow: 0 4px 20px rgba(68, 255, 68, 0.5);
+}
+
+.shop-item-card.cant-afford {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.shop-item-card.cant-afford:hover {
+  transform: none;
+  border-color: #ff4444;
+}
+
+.shop-item-card .item-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  border: 2px solid;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.shop-item-card .item-emoji {
+  font-size: 48px;
+}
+
+.item-info {
+  text-align: center;
+}
+
+.item-name {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.item-level {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.item-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffaa00;
+}
+
+.item-price.expensive {
+  color: #ff4444;
+}
+
+.item-stats-preview {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #333;
+  font-size: 14px;
+  color: #44ff44;
+}
+
+.buy-actions {
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 2px solid #333;
+  border-radius: 0 0 20px 20px;
+}
+
+.buy-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #44ff44 0%, #339933 100%);
+  border: 2px solid #44ff44;
+  border-radius: 10px;
+  color: #000;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.buy-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #55ff55 0%, #44aa44 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(68, 255, 68, 0.6);
+}
+
+.buy-btn:disabled {
+  background: #444;
+  border-color: #666;
+  color: #999;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Sell Tab */
+.sell-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.placeholder {
+  text-align: center;
+  color: #aaa;
+}
+
+.placeholder p {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.placeholder .hint {
+  font-size: 14px;
+  color: #666;
+  font-style: italic;
+}
+
+/* Scrollbar */
+.shop-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.shop-content::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.shop-content::-webkit-scrollbar-thumb {
+  background: #ffaa00;
+  border-radius: 4px;
+}

@@ -1,0 +1,142 @@
+.game-footer {
+  height: 140px;
+  background: #1a1a1a;
+  border-top: 3px solid #ffaa00;
+  padding: 12px 24px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.combat-log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.combat-log-header h3 {
+  margin: 0;
+  color: #ffaa00;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.clear-btn {
+  padding: 4px 12px;
+  background: #2a2a2a;
+  border: 1px solid #ffaa00;
+  border-radius: 6px;
+  color: #ffaa00;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.clear-btn:hover:not(:disabled) {
+  background: #ffaa00;
+  color: #000;
+}
+
+.clear-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.combat-log-content {
+  flex: 1;
+  overflow-y: auto;
+  background: #0a0a0a;
+  border: 2px solid #333;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.log-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid #222;
+}
+
+.log-entry:last-child {
+  border-bottom: none;
+}
+
+.log-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.log-message {
+  flex: 1;
+}
+
+.log-time {
+  font-size: 10px;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.log-entry.attack {
+  color: #ff9999;
+}
+
+.log-entry.damage {
+  color: #ff6666;
+}
+
+.log-entry.heal {
+  color: #66ff66;
+}
+
+.log-entry.critical {
+  color: #ffaa00;
+  font-weight: bold;
+  animation: glow-text 1s;
+}
+
+@keyframes glow-text {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(255, 170, 0, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(255, 170, 0, 1);
+  }
+}
+
+.log-entry.victory {
+  color: #44ff44;
+  font-weight: bold;
+}
+
+.log-entry.defeat {
+  color: #ff4444;
+  font-weight: bold;
+}
+
+.log-entry.skill {
+  color: #aa88ff;
+}
+
+.combat-log-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.combat-log-content::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 4px;
+}
+
+.combat-log-content::-webkit-scrollbar-thumb {
+  background: #ffaa00;
+  border-radius: 4px;
+}
+
+.combat-log-content::-webkit-scrollbar-thumb:hover {
+  background: #ffbb00;
+}

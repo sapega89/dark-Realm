@@ -1,0 +1,456 @@
+.quest-journal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s;
+}
+
+.quest-journal-panel {
+  width: 90%;
+  max-width: 1200px;
+  height: 85vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 3px solid #FFD700;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 50px rgba(255, 215, 0, 0.5);
+}
+
+.quest-journal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 30px;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 2px solid #FFD700;
+}
+
+.quest-journal-header h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #FFD700;
+}
+
+.quest-stats {
+  display: flex;
+  gap: 20px;
+  font-size: 16px;
+  color: #aaa;
+}
+
+.quest-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 15px 30px;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 2px solid #333;
+}
+
+.quest-tabs .tab {
+  padding: 10px 24px;
+  background: #2a2a3e;
+  border: 2px solid #444;
+  border-radius: 8px;
+  color: #aaa;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quest-tabs .tab:hover {
+  border-color: #FFD700;
+  color: #FFD700;
+}
+
+.quest-tabs .tab.active {
+  background: #FFD700;
+  border-color: #FFD700;
+  color: #000;
+}
+
+.quest-journal-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 20px;
+  padding: 20px;
+  overflow: hidden;
+  max-height: calc(90vh - 100px);
+}
+
+/* Quest list */
+.quest-list {
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid #333;
+  border-radius: 15px;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.quest-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.quest-list::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+}
+
+.quest-list::-webkit-scrollbar-thumb {
+  background: #FFD700;
+  border-radius: 5px;
+}
+
+.quest-list::-webkit-scrollbar-thumb:hover {
+  background: #FFA500;
+}
+
+.quest-list-item {
+  padding: 15px;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+  border: 2px solid #444;
+  border-left: 4px solid;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.quest-list-item:hover {
+  border-color: #FFD700;
+  transform: translateX(5px);
+  box-shadow: 0 4px 16px rgba(255, 215, 0, 0.3);
+}
+
+.quest-list-item.selected {
+  border-color: #FFD700;
+  border-width: 3px;
+  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.6);
+}
+
+.quest-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.quest-type-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #000;
+}
+
+.quest-level {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.quest-list-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.quest-progress-bar {
+  position: relative;
+  height: 20px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.quest-progress-fill {
+  height: 100%;
+  transition: width 0.3s;
+}
+
+.quest-progress-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.quest-expires {
+  font-size: 11px;
+  color: #ff8800;
+}
+
+.no-quests {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #666;
+  text-align: center;
+}
+
+.no-quests p {
+  margin: 5px 0;
+}
+
+.no-quests .hint {
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* Quest details */
+.quest-details-panel {
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid #333;
+  border-radius: 15px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.quest-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  max-height: 100%;
+  padding-right: 10px;
+}
+
+.quest-details::-webkit-scrollbar {
+  width: 8px;
+}
+
+.quest-details::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.quest-details::-webkit-scrollbar-thumb {
+  background: #FFD700;
+  border-radius: 4px;
+}
+
+.quest-details::-webkit-scrollbar-thumb:hover {
+  background: #FFA500;
+}
+
+.quest-header {
+  padding-bottom: 15px;
+  border-bottom: 2px solid #FFD700;
+}
+
+.quest-header h3 {
+  margin: 0 0 10px 0;
+  font-size: 24px;
+  color: #FFD700;
+}
+
+.quest-meta {
+  display: flex;
+  gap: 15px;
+  font-size: 14px;
+}
+
+.quest-type {
+  padding: 4px 10px;
+  background: #FFD700;
+  border-radius: 6px;
+  color: #000;
+  font-weight: bold;
+}
+
+.quest-description {
+  font-size: 16px;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.quest-giver {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+.npc-icon {
+  font-size: 48px;
+}
+
+.npc-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.npc-location {
+  font-size: 14px;
+  color: #aaa;
+}
+
+.quest-objectives,
+.quest-rewards,
+.quest-dialogue {
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+.quest-objectives h4,
+.quest-rewards h4,
+.quest-dialogue h4 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  color: #FFD700;
+}
+
+.objective-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #333;
+}
+
+.objective-item:last-child {
+  border-bottom: none;
+}
+
+.objective-checkbox {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #444;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #aaa;
+}
+
+.objective-item.completed .objective-checkbox {
+  border-color: #44ff44;
+  background: #44ff44;
+  color: #000;
+}
+
+.objective-text {
+  flex: 1;
+  font-size: 14px;
+  color: #ddd;
+}
+
+.objective-item.completed .objective-text {
+  color: #44ff44;
+  text-decoration: line-through;
+}
+
+.rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.reward-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid #FFD700;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #fff;
+}
+
+.reward-icon {
+  font-size: 20px;
+}
+
+.dialogue-text {
+  font-size: 14px;
+  color: #ddd;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.dialogue-text p {
+  margin: 8px 0;
+}
+
+.quest-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.abandon-btn,
+.track-btn {
+  flex: 1;
+  padding: 14px;
+  border: 2px solid;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.abandon-btn {
+  background: #ff4444;
+  border-color: #ff4444;
+  color: #fff;
+}
+
+.abandon-btn:hover {
+  background: #ff6666;
+}
+
+.track-btn {
+  background: #44ff44;
+  border-color: #44ff44;
+  color: #000;
+}
+
+.track-btn:hover {
+  background: #55ff55;
+}
+
+/* Scrollbar */
+.quest-list::-webkit-scrollbar,
+.quest-details-panel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.quest-list::-webkit-scrollbar-track,
+.quest-details-panel::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.quest-list::-webkit-scrollbar-thumb,
+.quest-details-panel::-webkit-scrollbar-thumb {
+  background: #FFD700;
+  border-radius: 4px;
+}

@@ -1,0 +1,464 @@
+.skill-tree-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s;
+}
+
+.skill-tree-panel {
+  width: 95%;
+  max-width: 1600px;
+  height: 90vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 3px solid #aa44ff;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 50px rgba(170, 68, 255, 0.5);
+}
+
+.skill-tree-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 30px;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 2px solid #aa44ff;
+}
+
+.skill-tree-header h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #aa44ff;
+}
+
+.skill-points {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffaa00;
+}
+
+.skill-points span {
+  font-size: 28px;
+  color: #ffff00;
+}
+
+.tree-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 15px 30px;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 2px solid #333;
+}
+
+.tree-tab {
+  padding: 12px 24px;
+  background: #2a2a3e;
+  border: 2px solid #444;
+  border-radius: 8px;
+  color: #aaa;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tree-icon {
+  font-size: 20px;
+}
+
+.tree-tab:hover {
+  border-color: #aa44ff;
+  color: #aa44ff;
+}
+
+.tree-tab.active {
+  background: linear-gradient(135deg, #aa44ff 0%, #8833cc 100%);
+  border-color: #aa44ff;
+  color: #fff;
+}
+
+.skill-tree-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  overflow: hidden;
+  max-height: calc(90vh - 100px);
+}
+
+/* Tree visualization */
+.tree-visualization {
+  background: radial-gradient(circle at 50% 50%, #0a0a1a 0%, #050510 100%);
+  border: 2px solid #333;
+  border-radius: 15px;
+  position: relative;
+  overflow: auto;
+  padding: 30px;
+}
+
+.tree-visualization::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.tree-visualization::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+}
+
+.tree-visualization::-webkit-scrollbar-thumb {
+  background: #aa44ff;
+  border-radius: 6px;
+}
+
+.tree-visualization::-webkit-scrollbar-thumb:hover {
+  background: #bb55ff;
+}
+
+.tree-grid {
+  position: relative;
+  min-height: 600px;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.tree-connections {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.skill-node {
+  position: absolute;
+  width: 100px;
+  height: 90px;
+  background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+  border: 3px solid #444;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  z-index: 10;
+  padding: 8px;
+}
+
+.skill-node:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(170, 68, 255, 0.6);
+  z-index: 20;
+}
+
+.skill-node.locked {
+  opacity: 0.4;
+  filter: grayscale(100%);
+  cursor: not-allowed;
+}
+
+.skill-node.locked:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.skill-node.unlocked {
+  border-color: #aa44ff;
+}
+
+.skill-node.learned {
+  background: linear-gradient(135deg, #2a3e2a 0%, #1a2e1a 100%);
+  border-color: #44ff44;
+  box-shadow: 0 0 20px rgba(68, 255, 68, 0.5);
+}
+
+.skill-node.selected {
+  border-color: #ffaa00;
+  box-shadow: 0 0 30px rgba(255, 170, 0, 0.8);
+  transform: scale(1.15);
+  z-index: 30;
+}
+
+.skill-node.passive {
+  border-style: dashed;
+}
+
+.skill-node.ultimate {
+  border-width: 4px;
+  border-color: #ff8800;
+}
+
+.skill-icon {
+  font-size: 32px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+.skill-name {
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.learned-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  background: #44ff44;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: bold;
+  color: #000;
+  box-shadow: 0 2px 8px rgba(68, 255, 68, 0.8);
+}
+
+.locked-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  opacity: 0.8;
+}
+
+.skill-type-badge {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 20px;
+  height: 20px;
+  background: #aa44ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Skill details */
+.skill-details-panel {
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid #333;
+  border-radius: 15px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.no-selection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #666;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.skill-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  max-height: 100%;
+  padding-right: 10px;
+}
+
+.skill-details::-webkit-scrollbar {
+  width: 8px;
+}
+
+.skill-details::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.skill-details::-webkit-scrollbar-thumb {
+  background: #aa44ff;
+  border-radius: 4px;
+}
+
+.skill-details::-webkit-scrollbar-thumb:hover {
+  background: #bb55ff;
+}
+
+.skill-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #333;
+}
+
+.skill-icon-large {
+  font-size: 64px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.8));
+}
+
+.skill-header h3 {
+  margin: 0 0 5px 0;
+  font-size: 24px;
+  color: #fff;
+}
+
+.skill-type-label {
+  font-size: 14px;
+  color: #aa44ff;
+  font-weight: bold;
+}
+
+.skill-description {
+  font-size: 15px;
+  color: #ccc;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.skill-stats,
+.skill-effects,
+.passive-bonus,
+.requirements {
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+.stat-label {
+  color: #aaa;
+}
+
+.stat-value {
+  font-weight: bold;
+  color: #fff;
+}
+
+.stat-value.mana {
+  color: #4488ff;
+}
+
+.skill-effects h4,
+.passive-bonus h4,
+.requirements h4 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #aa44ff;
+}
+
+.effect,
+.bonus,
+.requirement {
+  font-size: 14px;
+  color: #fff;
+  margin: 5px 0;
+}
+
+.learn-section {
+  margin-top: auto;
+}
+
+.learn-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #aa44ff 0%, #8833cc 100%);
+  border: 2px solid #aa44ff;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.learn-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #bb55ff 0%, #9944dd 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(170, 68, 255, 0.6);
+}
+
+.learn-btn:disabled {
+  background: #444;
+  border-color: #666;
+  color: #999;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.already-learned,
+.locked-message,
+.no-points {
+  padding: 15px;
+  text-align: center;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.already-learned {
+  background: rgba(68, 255, 68, 0.2);
+  border: 2px solid #44ff44;
+  color: #44ff44;
+}
+
+.locked-message {
+  background: rgba(255, 136, 0, 0.2);
+  border: 2px solid #ff8800;
+  color: #ff8800;
+}
+
+.no-points {
+  background: rgba(255, 68, 68, 0.2);
+  border: 2px solid #ff4444;
+  color: #ff4444;
+}
+
+/* Scrollbar */
+.tree-visualization::-webkit-scrollbar,
+.skill-details-panel::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.tree-visualization::-webkit-scrollbar-track,
+.skill-details-panel::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.tree-visualization::-webkit-scrollbar-thumb,
+.skill-details-panel::-webkit-scrollbar-thumb {
+  background: #aa44ff;
+  border-radius: 4px;
+}

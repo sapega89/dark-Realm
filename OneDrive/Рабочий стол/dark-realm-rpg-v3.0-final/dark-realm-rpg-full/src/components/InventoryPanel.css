@@ -1,0 +1,484 @@
+.inventory-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s;
+}
+
+.inventory-panel {
+  width: 90%;
+  max-width: 1200px;
+  height: 85vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 3px solid #4a90e2;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 50px rgba(74, 144, 226, 0.5);
+}
+
+.inventory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 30px;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 2px solid #4a90e2;
+}
+
+.inventory-header h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #4a90e2;
+}
+
+.inventory-tabs {
+  display: flex;
+  gap: 10px;
+}
+
+.inventory-tabs .tab {
+  padding: 10px 24px;
+  background: #2a2a3e;
+  border: 2px solid #444;
+  border-radius: 8px;
+  color: #aaa;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.inventory-tabs .tab:hover {
+  border-color: #4a90e2;
+  color: #4a90e2;
+}
+
+.inventory-tabs .tab.active {
+  background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+  border-color: #4a90e2;
+  color: #fff;
+}
+
+.close-btn {
+  width: 40px;
+  height: 40px;
+  background: #ff4444;
+  border: 2px solid #ff6666;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: #ff6666;
+  transform: scale(1.1);
+}
+
+.inventory-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  gap: 20px;
+}
+
+.inventory-content::-webkit-scrollbar {
+  width: 12px;
+}
+
+.inventory-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+}
+
+.inventory-content::-webkit-scrollbar-thumb {
+  background: #4a90e2;
+  border-radius: 6px;
+}
+
+.inventory-content::-webkit-scrollbar-thumb:hover {
+  background: #5aa0f2;
+}
+
+/* Inventory Tab */
+.inventory-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inventory-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 10px;
+  flex: 1;
+}
+
+.inventory-slot {
+  aspect-ratio: 1;
+  background: #2a2a2a;
+  border: 2px solid #444;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.inventory-slot:hover {
+  border-color: #4a90e2;
+  transform: scale(1.05);
+}
+
+.inventory-slot.filled {
+  background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+}
+
+.inventory-slot.selected {
+  border-color: #44ff44;
+  box-shadow: 0 0 20px rgba(68, 255, 68, 0.5);
+}
+
+.item-icon {
+  position: relative;
+  width: 80%;
+  height: 80%;
+  border: 2px solid;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.item-emoji {
+  font-size: 40px;
+}
+
+.item-rarity-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.inventory-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.inventory-actions .action-btn {
+  flex: 1;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  border: 2px solid;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-btn.equip {
+  background: #2a3e2a;
+  border-color: #44ff44;
+  color: #44ff44;
+}
+
+.action-btn.equip:hover {
+  background: #44ff44;
+  color: #000;
+}
+
+.action-btn.use {
+  background: #2a2a3e;
+  border-color: #4a90e2;
+  color: #4a90e2;
+}
+
+.action-btn.use:hover {
+  background: #4a90e2;
+  color: #fff;
+}
+
+.action-btn.drop {
+  background: #3e2a2a;
+  border-color: #ff4444;
+  color: #ff4444;
+}
+
+.action-btn.drop:hover {
+  background: #ff4444;
+  color: #fff;
+}
+
+/* Equipment Tab */
+.equipment-tab {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+}
+
+.character-model {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+}
+
+.character-avatar {
+  font-size: 120px;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.8));
+}
+
+.character-name {
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.character-level {
+  font-size: 18px;
+  color: #4a90e2;
+}
+
+.equipment-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  align-content: start;
+}
+
+.equipment-slot {
+  background: #2a2a2a;
+  border: 2px solid #444;
+  border-radius: 12px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.equipment-slot:hover {
+  border-color: #4a90e2;
+  transform: scale(1.05);
+}
+
+.equipment-slot.filled {
+  background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+}
+
+.equipment-slot.selected {
+  border-color: #44ff44;
+  box-shadow: 0 0 20px rgba(68, 255, 68, 0.5);
+}
+
+.slot-label {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.slot-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+}
+
+.empty-slot-icon {
+  font-size: 48px;
+  opacity: 0.3;
+}
+
+.unequip-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 24px;
+  height: 24px;
+  background: #ff4444;
+  border: 2px solid #ff6666;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 10;
+}
+
+.unequip-btn:hover {
+  background: #ff6666;
+  transform: scale(1.2);
+}
+
+/* Item Details */
+.item-details {
+  width: 350px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border-left: 2px solid #4a90e2;
+  overflow-y: auto;
+}
+
+.item-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid;
+  margin-bottom: 15px;
+}
+
+.item-icon-large {
+  font-size: 64px;
+}
+
+.item-title h3 {
+  margin: 0 0 5px 0;
+  font-size: 20px;
+}
+
+.item-type {
+  margin: 0;
+  font-size: 14px;
+  color: #aaa;
+}
+
+.item-requirements {
+  margin-bottom: 15px;
+}
+
+.requirement {
+  font-size: 14px;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.requirement.met {
+  color: #44ff44;
+  background: rgba(68, 255, 68, 0.1);
+}
+
+.requirement.not-met {
+  color: #ff4444;
+  background: rgba(255, 68, 68, 0.1);
+}
+
+.item-base-stats,
+.item-bonus-stats,
+.item-unique-ability {
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+}
+
+.item-base-stats .stat {
+  font-size: 15px;
+  color: #fff;
+  margin: 5px 0;
+}
+
+.item-bonus-stats h4,
+.item-unique-ability h4 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #4a90e2;
+}
+
+.bonus-stat {
+  font-size: 14px;
+  color: #44ff44;
+  margin: 3px 0;
+}
+
+.ability {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ability-icon {
+  font-size: 24px;
+}
+
+.ability-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffaa00;
+}
+
+.ability-description {
+  font-size: 13px;
+  color: #aaa;
+  margin: 0;
+}
+
+.item-description {
+  font-size: 13px;
+  color: #aaa;
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+.item-price {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffaa00;
+}
+
+/* Scrollbar */
+.inventory-content::-webkit-scrollbar,
+.item-details::-webkit-scrollbar {
+  width: 8px;
+}
+
+.inventory-content::-webkit-scrollbar-track,
+.item-details::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.inventory-content::-webkit-scrollbar-thumb,
+.item-details::-webkit-scrollbar-thumb {
+  background: #4a90e2;
+  border-radius: 4px;
+}
